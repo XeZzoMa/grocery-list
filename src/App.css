@@ -80,6 +80,11 @@ button.delete {
   margin-bottom: 0;
 }
 
+button.clear-checked {
+  background: #71717a;
+  margin-bottom: 0;
+}
+
 .header {
   display: flex;
   justify-content: space-between;

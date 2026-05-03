@@ -73,6 +73,7 @@ function App() {
       .from('grocery_items')
       .select('*')
       .eq('family_id', FAMILY_ID)
+      .order('checked', { ascending: true })
       .order('created_at', { ascending: true })
 
     if (error) {
@@ -133,6 +134,22 @@ function App() {
       await loadItems()
     }
   }
+
+  async function deleteCheckedItems() {
+    const { error } = await supabase
+      .from('grocery_items')
+      .delete()
+      .eq('family_id', FAMILY_ID)
+      .eq('checked', true)
+
+    if (error) {
+      setMessage(error.message)
+    } else {
+      await loadItems()
+    }
+  }
+
+  const checkedItemsCount = items.filter((item) => item.checked).length
 
   if (loading) {
     return <div className="page">Loading...</div>
@@ -201,6 +218,12 @@ function App() {
 
         <div className="list">
           {items.length === 0 && <p>No items yet.</p>}
+
+          {checkedItemsCount > 0 && (
+            <button className="clear-checked" onClick={deleteCheckedItems}>
+              Delete checked items
+            </button>
+          )}
 
           {items.map((item) => (
             <div key={item.id} className={`item ${item.checked ? 'checked' : ''}`}>
